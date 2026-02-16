@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>StackBank • Digital Banking</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- INITIALIZATION OVERLAY -->
+    <div id="init-overlay" class="init-hidden" role="alert" aria-label="Loading">
+        <div class="init-card">
+            <div class="init-spinner" aria-hidden="true">
+                <i class="fas fa-layer-group"></i>
+            </div>
+            <h2>initializing stackly</h2>
+            <div class="init-progress">
+                <div class="init-progress-bar" id="progressBar" role="progressbar" aria-valuemin="0" aria-valuemax="100"></div>
+            </div>
+            <p class="init-sec">~ 1.0 - 1.5 sec ~</p>
+        </div>
+    </div>
+
+    <!-- 404 MODAL - NO NAVIGATION BAR, JUST GO BACK BUTTON -->
+    <div id="error404-modal" class="error-modal" role="dialog" aria-labelledby="error-title" aria-hidden="true">
+        <div class="error-content">
+            <div class="error-icon">
+                <i class="fas fa-exclamation-triangle" aria-hidden="true"></i>
+                <span>404</span>
+            </div>
+            <h3 id="error-title">PAGE NOT FOUND</h3>
+            <p>The resource you requested does not exist or has been moved.</p>
+            <button id="closeErrorBtn" class="error-btn" aria-label="Go back to home page">
+                <i class="fas fa-arrow-left" aria-hidden="true"></i> GO BACK
+            </button>
+        </div>
+    </div>
+
+    <div class="site-wrapper">
+        <!-- HEADER - NAVIGATION BAR (ONLY VISIBLE ON MAIN PAGE) -->
+        <header id="main-header" role="banner">
+            <div class="nav-container">
+                <div class="logo-area">
+                    <a href="#" id="stacklyLogo" class="stackly-logo" aria-label="Stackly Home, refresh page">
+                        <div class="logo-icon" aria-hidden="true">
+                            <i class="fas fa-stack-overflow"></i>
+                            <i class="fas fa-layer-group"></i>
+                        </div>
+                        <div class="logo-text">
+                            <span class="logo-stack">STACK</span>
+                            <span class="logo-ly">LY</span>
+                        </div>
+                    </a>
+                </div>
+                
+                <!-- NAVIGATION BUTTONS - ONLY THESE WORK, REST SHOW 404 -->
+                <nav class="primary-nav" aria-label="Main navigation">
+                    <ul class="nav-links">
+                        <li><button class="nav-btn active" data-section="hero" aria-current="page"><i class="fas fa-home" aria-hidden="true"></i> Home</button></li>
+                        <li><button class="nav-btn" data-section="smart-savings"><i class="fas fa-piggy-bank" aria-hidden="true"></i> Savings</button></li>
+                        <li><button class="nav-btn" data-section="everyday-banking"><i class="fas fa-university" aria-hidden="true"></i> Banking</button></li>
+                        <li><button class="nav-btn" data-section="easy-credit"><i class="fas fa-credit-card" aria-hidden="true"></i> Credit</button></li>
+                        <li><button class="nav-btn" data-section="wealth-mgt"><i class="fas fa-chart-line" aria-hidden="true"></i> Wealth</button></li>
+                        <li><button class="nav-btn" data-section="about"><i class="fas fa-info-circle" aria-hidden="true"></i> About</button></li>
+                        <li><button class="nav-btn" data-section="locker"><i class="fas fa-lock" aria-hidden="true"></i> Locker</button></li>
+                        <li><button class="nav-btn" data-section="services"><i class="fas fa-concierge-bell" aria-hidden="true"></i> Services</button></li>
+                        <li><button class="nav-btn" data-section="faq"><i class="fas fa-question-circle" aria-hidden="true"></i> FAQ</button></li>
+                    </ul>
+                </nav>
+                <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                    <i class="fas fa-bars" aria-hidden="true"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- MAIN CONTENT - ALL SECTIONS -->
+        <main id="mainContent" role="main">
+            <div class="home-page">
+                
+                <!-- HERO SECTION -->
+                <section id="hero" class="scroll-section" aria-labelledby="hero-heading">
+                    <div class="hero-section">
+                        <div class="hero-content">
+                            <span class="section-tag"><i class="fas fa-bolt" aria-hidden="true"></i> WELCOME TO STACKLY</span>
+                            <h1 id="hero-heading">India's Most Trusted Digital Banking Platform</h1>
+                            <p class="section-description">Experience secure, fast, and intelligent banking solutions trusted by over 5 million Indians. Zero balance savings, instant loans, and 24/7 support.</p>
+                            <div class="hero-stats">
+                                <div class="stat-item">
+                                    <span class="stat-number">5M+</span>
+                                    <span class="stat-label">Happy Customers</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-number">₹10B+</span>
+                                    <span class="stat-label">Transactions</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-number">99.9%</span>
+                                    <span class="stat-label">Uptime</span>
+                                </div>
+                            </div>
+                            <div class="button-wrapper">
+                                <!-- THIS BUTTON WILL SHOW 404 (NOT A NAV BUTTON) -->
+                                <button class="primary-btn fake-nav">
+                                    Get Started <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="section-media">
+                            <img src="https://images.pexels.com/photos/7652186/pexels-photo-7652186.jpeg?auto=compress&cs=tinysrgb&w=600&h=500&fit=crop&fm=webp" 
+                                 alt="Happy customer using Stackly mobile banking app" 
+                                 loading="eager" 
+                                 class="feature-img">
+                            <div class="image-overlay">
+                                <i class="fas fa-shield-alt" aria-hidden="true"></i>
+                                <span>RBI Regulated</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SMART SAVINGS SECTION -->
+                <section id="smart-savings" class="scroll-section" aria-labelledby="savings-heading">
+                    <div class="section-container">
+                        <div class="section-grid">
+                            <div class="section-text">
+                                <span class="section-tag"><i class="fas fa-tag" aria-hidden="true"></i> SMART SAVINGS</span>
+                                <h2 id="savings-heading">7.5% Interest on Savings • Zero Balance Account</h2>
+                                <p>Open India's highest interest savings account with zero minimum balance. Get a free virtual debit card and earn interest daily. No hidden charges.</p>
+                                <div class="feature-list">
+                                    <div class="feature-item">
+                                        <i class="fas fa-check-circle" aria-hidden="true"></i>
+                                        <span>7.5% p.a. interest on savings balance</span>
+                                    </div>
+                                    <div class="feature-item">
+                                        <i class="fas fa-check-circle" aria-hidden="true"></i>
+                                        <span>Zero balance requirement - No penalties</span>
+                                    </div>
+                                    <div class="feature-item">
+                                        <i class="fas fa-check-circle" aria-hidden="true"></i>
+                                        <span>Fixed Deposits from 7 days to 10 years</span>
+                                    </div>
+                                    <div class="feature-item">
+                                        <i class="fas fa-check-circle" aria-hidden="true"></i>
+                                        <span>Loan against FD up to 90% of value</span>
+                                    </div>
+                                </div>
+                                <div class="button-wrapper">
+                                    <!-- THIS BUTTON WILL SHOW 404 -->
+                                    <button class="primary-btn fake-nav">
+                                        Open Savings Account <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="section-media">
+                                <img src="https://images.pexels.com/photos/4386321/pexels-photo-4386321.jpeg?auto=compress&cs=tinysrgb&w=600&h=500&fit=crop&fm=webp" 
+                                     alt="Stackly savings account mobile app interface" 
+                                     loading="lazy" 
+                                     class="feature-img">
+                                <div class="image-overlay">
+                                    <i class="fas fa-percent" aria-hidden="true"></i>
+                                    <span>7.5% Interest</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- EVERYDAY BANKING SECTION -->
+                <section id="everyday-banking" class="scroll-section" aria-labelledby="banking-heading">
+                    <div class="section-container">
+                        <div class="section-grid">
+                            <div class="section-text">
+                                <span class="section-tag"><i class="fas fa-bolt" aria-hidden="true"></i> EVERYDAY BANKING</span>
+                                <h2 id="banking-heading">Free Transfers • UPI • Bill Payments</h2>
+                                <p>Complete all your daily banking needs with zero charges. Instant money transfers, UPI payments, and automated bill reminders.</p>
+                                <div class="feature-list">
+                                    <div class="feature-item">
+                                        <i class="fas fa-check-circle" aria-hidden="true"></i>
+                                        <span>Free IMPS, NEFT, RTGS - No limits</span>
+                                    </div>
+                                    <div class="feature-item">
+                                        <i class="fas fa-check-circle" aria-hidden="true"></i>
+                                        <span>UPI with AutoPay for subscriptions</span>
+                                    </div>
+                                    <div class="feature-item">
+                                        <i class="fas fa-check-circle" aria-hidden="true"></i>
+                                        <span>Instant digital account in 5 minutes</span>
+                                    </div>
+                                    <div class="feature-item">
+                                        <i class="fas fa-check-circle" aria-hidden="true"></i>
+                                        <span>Virtual & physical debit card</span>
+                                    </div>
+                                </div>
+                                <div class="button-wrapper">
+                                    <!-- THIS BUTTON WILL SHOW 404 -->
+                                    <button class="primary-btn fake-nav">
+                                        Start Banking <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="section-media">
+                                <img src="https://images.pexels.com/photos/4968634/pexels-photo-4968634.jpeg?auto=compress&cs=tinysrgb&w=600&h=500&fit=crop&fm=webp" 
+                                     alt="Stackly mobile banking app interface" 
+                                     loading="lazy" 
+                                     class="feature-img">
+                                <div class="image-overlay">
+                                    <i class="fas fa-mobile-alt" aria-hidden="true"></i>
+                                    <span>24/7 Mobile Banking</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- EASY CREDIT SECTION -->
+                <section id="easy-credit" class="scroll-section" aria-labelledby="credit-heading">
+                    <div class="section-container">
+                        <div class="section-grid">
+                            <div class="section-text">
+                                <span class="section-tag"><i class="fas fa-hand-holding-usd" aria-hidden="true"></i> EASY CREDIT</span>
+                                <h2 id="credit-heading">Instant Loans • 10 min Approval • Lowest Interest</h2>
+                                <p>Get pre-approved loans directly in your account. No paperwork, no collateral, and interest rates starting at 10.5% p.a.</p>
+                                <div class="feature-list">
+                                    <div class="feature-item">
+                                        <i class="fas fa-check-circle" aria-hidden="true"></i>
+                                        <span>Personal loans up to ₹50 lakhs</span>
+                                    </div>
+                                    <div class="feature-item">
+                                        <i class="fas fa-check-circle" aria-hidden="true"></i>
+                                        <span>Business loans with flexible EMI</span>
+                                    </div>
+                                    <div class="feature-item">
+                                        <i class="fas fa-check-circle" aria-hidden="true"></i>
+                                        <span>Credit cards with 50-day interest free</span>
+                                    </div>
+                                    <div class="feature-item">
+                                        <i class="fas fa-check-circle" aria-hidden="true"></i>
+                                        <span>No hidden fees or prepayment charges</span>
+                                    </div>
+                                </div>
+                                <div class="button-wrapper">
+                                    <!-- THIS BUTTON WILL SHOW 404 -->
+                                    <button class="primary-btn fake-nav">
+                                        Check Eligibility <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="section-media">
+                                <img src="https://images.pexels.com/photos/8293698/pexels-photo-8293698.jpeg?auto=compress&cs=tinysrgb&w=600&h=500&fit=crop&fm=webp" 
+                                     alt="Stackly instant loan approval" 
+                                     loading="lazy" 
+                                     class="feature-img">
+                                <div class="image-overlay">
+                                    <i class="fas fa-bolt" aria-hidden="true"></i>
+                                    <span>10 min Approval</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- WEALTH MANAGEMENT SECTION -->
+                <section id="wealth-mgt" class="scroll-section" aria-labelledby="wealth-heading">
+                    <div class="section-container">
+                        <div class="section-grid">
+                            <div class="section-text">
+                                <span class="section-tag"><i class="fas fa-chart-pie" aria-hidden="true"></i> WEALTH MANAGEMENT</span>
+                                <h2 id="wealth-heading">Invest in Mutual Funds • Direct • 0% Commission</h2>
+                                <p>Start building your wealth with direct mutual funds, tax-saving ELSS, and expert-curated portfolios. No commission, no hidden fees.</p>
+                                <div class="feature-list">
+                                    <div class="feature-item">
+                                        <i class="fas fa-check-circle" aria-hidden="true"></i>
+                                        <span>Direct mutual funds - Zero commission</span>
+                                    </div>
+                                    <div class="feature-item">
+                                        <i class="fas fa-check-circle" aria-hidden="true"></i>
+                                        <span>Tax-saving ELSS with 80C benefits</span>
+                                    </div>
+                                    <div class="feature-item">
+                                        <i class="fas fa-check-circle" aria-hidden="true"></i>
+                                        <span>Start with just ₹500</span>
+                                    </div>
+                                    <div class="feature-item">
+                                        <i class="fas fa-check-circle" aria-hidden="true"></i>
+                                        <span>Portfolio tracking & rebalancing</span>
+                                    </div>
+                                </div>
+                                <div class="button-wrapper">
+                                    <!-- THIS BUTTON WILL SHOW 404 -->
+                                    <button class="primary-btn fake-nav">
+                                        Start Investing <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="section-media">
+                                <img src="https://images.pexels.com/photos/6802048/pexels-photo-6802048.jpeg?auto=compress&cs=tinysrgb&w=600&h=500&fit=crop&fm=webp" 
+                                     alt="Stackly wealth management investment dashboard" 
+                                     loading="lazy" 
+                                     class="feature-img">
+                                <div class="image-overlay">
+                                    <i class="fas fa-chart-line" aria-hidden="true"></i>
+                                    <span>15% Avg Returns</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ABOUT US SECTION -->
+                <section id="about" class="scroll-section" aria-labelledby="about-heading">
+                    <div class="section-container">
+                        <div class="about-container">
+                            <span class="section-tag"><i class="fas fa-building" aria-hidden="true"></i> ABOUT US</span>
+                            <h2 id="about-heading">India's Fastest Growing Digital Bank</h2>
+                            <p class="about-description">Stackly is a RBI-regulated digital banking platform founded in 2020. We're on a mission to make banking simple, transparent, and accessible to every Indian. With over 5 million users and ₹10,000+ crore in transactions, we're redefining digital banking in India.</p>
+                            <div class="about-features">
+                                <div class="feature-card">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-shield-haltered" aria-hidden="true"></i>
+                                    </div>
+                                    <h3>Secure & Regulated</h3>
+                                    <p>RBI regulated, ISO 27001 certified, and insured by DICGC up to ₹5 lakhs.</p>
+                                </div>
+                                <div class="feature-card">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-headset" aria-hidden="true"></i>
+                                    </div>
+                                    <h3>24/7 Support</h3>
+                                    <p>Get help anytime via chat, email, or phone. Average response time: 2 minutes.</p>
+                                </div>
+                                <div class="feature-card">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-indian-rupee-sign" aria-hidden="true"></i>
+                                    </div>
+                                    <h3>Zero Hidden Fees</h3>
+                                    <p>No monthly charges, no minimum balance, no hidden fees. Ever.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- LOCKER FACILITY SECTION -->
+                <section id="locker" class="scroll-section" aria-labelledby="locker-heading">
+                    <div class="section-container">
+                        <div class="locker-container">
+                            <span class="section-tag"><i class="fas fa-lock" aria-hidden="true"></i> DIGITAL LOCKER</span>
+                            <h2 id="locker-heading">Safe & Secure Document Storage</h2>
+                            <div class="locker-image-wrapper">
+                                <img src="https://images.pexels.com/photos/6119199/pexels-photo-6119199.jpeg?auto=compress&cs=tinysrgb&w=800&h=400&fit=crop&fm=webp" 
+                                     alt="Stackly digital locker secure storage" 
+                                     class="locker-image"
+                                     loading="lazy">
+                                <div class="locker-badge">
+                                    <i class="fas fa-shield" aria-hidden="true"></i>
+                                    <span>Insured up to ₹50L</span>
+                                </div>
+                            </div>
+                            <p class="locker-description">Store your important documents, digital assets, and valuables in our secure digital locker. Access anytime, anywhere with biometric authentication.</p>
+                            <div class="locker-features">
+                                <div class="locker-card">
+                                    <i class="fas fa-cubes" aria-hidden="true"></i>
+                                    <span>10GB Free Storage</span>
+                                </div>
+                                <div class="locker-card">
+                                    <i class="fas fa-fingerprint" aria-hidden="true"></i>
+                                    <span>Biometric Access</span>
+                                </div>
+                                <div class="locker-card">
+                                    <i class="fas fa-cloud" aria-hidden="true"></i>
+                                    <span>Auto Backup</span>
+                                </div>
+                            </div>
+                            <div class="button-wrapper">
+                                <!-- THIS BUTTON WILL SHOW 404 -->
+                                <button class="primary-btn fake-nav">
+                                    Activate Locker <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SERVICES SECTION -->
+                <section id="services" class="scroll-section" aria-labelledby="services-heading">
+                    <div class="section-container">
+                        <div class="services-header">
+                            <span class="section-tag"><i class="fas fa-concierge-bell" aria-hidden="true"></i> OUR SERVICES</span>
+                            <h2 id="services-heading">Complete Financial Solutions</h2>
+                        </div>
+                        <div class="services-grid">
+                            <div class="service-card">
+                                <div class="service-icon">
+                                    <i class="fas fa-chart-simple" aria-hidden="true"></i>
+                                </div>
+                                <h3>Financial Planning</h3>
+                                <p>Expert advice on retirement planning, tax optimization, and wealth management from certified advisors.</p>
+                                <div class="service-btn-wrapper">
+                                    <!-- THIS BUTTON WILL SHOW 404 -->
+                                    <button class="service-btn fake-nav">
+                                        Book Consultation <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="service-card">
+                                <div class="service-icon">
+                                    <i class="fas fa-briefcase" aria-hidden="true"></i>
+                                </div>
+                                <h3>Business Banking</h3>
+                                <p>Current accounts, payroll management, GST filing, and business loans for SMEs and startups.</p>
+                                <div class="service-btn-wrapper">
+                                    <!-- THIS BUTTON WILL SHOW 404 -->
+                                    <button class="service-btn fake-nav">
+                                        Open Business Account <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="service-card">
+                                <div class="service-icon">
+                                    <i class="fas fa-shield" aria-hidden="true"></i>
+                                </div>
+                                <h3>Insurance</h3>
+                                <p>Term life, health, and motor insurance from India's top providers at the best rates.</p>
+                                <div class="service-btn-wrapper">
+                                    <!-- THIS BUTTON WILL SHOW 404 -->
+                                    <button class="service-btn fake-nav">
+                                        Get Coverage <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="service-card">
+                                <div class="service-icon">
+                                    <i class="fas fa-passport" aria-hidden="true"></i>
+                                </div>
+                                <h3>Forex & Travel</h3>
+                                <p>Best exchange rates, travel cards, and forex services for your international trips.</p>
+                                <div class="service-btn-wrapper">
+                                    <!-- THIS BUTTON WILL SHOW 404 -->
+                                    <button class="service-btn fake-nav">
+                                        Book Forex <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- FAQ SECTION -->
+                <section id="faq" class="scroll-section" aria-labelledby="faq-heading">
+                    <div class="section-container">
+                        <div class="faq-container">
+                            <span class="section-tag"><i class="fas fa-circle-question" aria-hidden="true"></i> FAQ</span>
+                            <h2 id="faq-heading">Frequently Asked Questions</h2>
+                            <div class="faq-grid">
+                                <div class="faq-item">
+                                    <div class="faq-icon">
+                                        <i class="fas fa-circle-plus" aria-hidden="true"></i>
+                                    </div>
+                                    <h4>Is Stackly a registered bank?</h4>
+                                    <p>Yes, Stackly is registered with RBI as a digital banking platform and all deposits are insured by DICGC up to ₹5 lakhs.</p>
+                                </div>
+                                <div class="faq-item">
+                                    <div class="faq-icon">
+                                        <i class="fas fa-circle-plus" aria-hidden="true"></i>
+                                    </div>
+                                    <h4>How do I open an account?</h4>
+                                    <p>Download the Stackly app from Play Store or App Store. Complete video KYC with Aadhaar and PAN. Account is activated instantly.</p>
+                                </div>
+                                <div class="faq-item">
+                                    <div class="faq-icon">
+                                        <i class="fas fa-circle-plus" aria-hidden="true"></i>
+                                    </div>
+                                    <h4>Are there any hidden charges?</h4>
+                                    <p>No hidden charges ever. All fees are transparently displayed. Savings account is completely free with zero balance.</p>
+                                </div>
+                                <div class="faq-item">
+                                    <div class="faq-icon">
+                                        <i class="fas fa-circle-plus" aria-hidden="true"></i>
+                                    </div>
+                                    <h4>Is my money safe?</h4>
+                                    <p>Absolutely. We use 256-bit encryption, biometric authentication, and continuous fraud monitoring. Your money is insured up to ₹5 lakhs.</p>
+                                </div>
+                                <div class="faq-item">
+                                    <div class="faq-icon">
+                                        <i class="fas fa-circle-plus" aria-hidden="true"></i>
+                                    </div>
+                                    <h4>How do I contact support?</h4>
+                                    <p>24/7 support via in-app chat (response < 2 min), email at support@stackly.bank, or call 1800-123-4567.</p>
+                                </div>
+                                <div class="faq-item">
+                                    <div class="faq-icon">
+                                        <i class="fas fa-circle-plus" aria-hidden="true"></i>
+                                    </div>
+                                    <h4>What are daily limits?</h4>
+                                    <p>UPI: ₹1 lakh/day, NEFT: ₹10 lakhs, RTGS: ₹25 lakhs. Higher limits available for premium accounts.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- FOOTER - ALL LINKS SHOW 404 EXCEPT NAVIGATION -->
+        <footer role="contentinfo">
+            <div class="footer-container">
+                <div class="footer-grid">
+                    <!-- Company Info -->
+                    <div class="footer-col">
+                        <div class="footer-logo">
+                            <a href="#" id="footerStacklyLogo" class="stackly-logo" aria-label="Stackly Home">
+                                <div class="logo-icon" aria-hidden="true">
+                                    <i class="fas fa-stack-overflow"></i>
+                                    <i class="fas fa-layer-group"></i>
+                                </div>
+                                <div class="logo-text">
+                                    <span class="logo-stack">STACK</span>
+                                    <span class="logo-ly">LY</span>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="company-details">
+                            <p><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Registered Office: No. 45, Chinna Thirupathi, Salem - 636001, Tamil Nadu</p>
+                            <p><i class="fas fa-envelope" aria-hidden="true"></i> <a href="#" class="contact-link fake-nav">care@stackly.bank</a></p>
+                            <p><i class="fas fa-phone" aria-hidden="true"></i> <a href="#" class="contact-link fake-nav">1800-123-4567</a> (Toll Free)</p>
+                            <p><i class="fas fa-clock" aria-hidden="true"></i> 24/7 Customer Support</p>
+                        </div>
+                    </div>
+
+                    <!-- Quick Links - ALL SHOW 404 -->
+                    <div class="footer-col">
+                        <h4>Quick Links</h4>
+                        <ul class="footer-links">
+                            <li><a href="#" class="footer-link fake-nav"><i class="fas fa-chevron-right" aria-hidden="true"></i> About Us</a></li>
+                            <li><a href="#" class="footer-link fake-nav"><i class="fas fa-chevron-right" aria-hidden="true"></i> Services</a></li>
+                            <li><a href="#" class="footer-link fake-nav"><i class="fas fa-chevron-right" aria-hidden="true"></i> FAQ</a></li>
+                            <li><a href="#" class="footer-link fake-nav"><i class="fas fa-chevron-right" aria-hidden="true"></i> Blog</a></li>
+                            <li><a href="#" class="footer-link fake-nav"><i class="fas fa-chevron-right" aria-hidden="true"></i> Careers</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Products - ALL SHOW 404 -->
+                    <div class="footer-col">
+                        <h4>Products</h4>
+                        <ul class="footer-links">
+                            <li><a href="#" class="footer-link fake-nav"><i class="fas fa-chevron-right" aria-hidden="true"></i> Savings Account</a></li>
+                            <li><a href="#" class="footer-link fake-nav"><i class="fas fa-chevron-right" aria-hidden="true"></i> Fixed Deposit</a></li>
+                            <li><a href="#" class="footer-link fake-nav"><i class="fas fa-chevron-right" aria-hidden="true"></i> Credit Cards</a></li>
+                            <li><a href="#" class="footer-link fake-nav"><i class="fas fa-chevron-right" aria-hidden="true"></i> Personal Loans</a></li>
+                            <li><a href="#" class="footer-link fake-nav"><i class="fas fa-chevron-right" aria-hidden="true"></i> Digital Locker</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Policies - ALL SHOW 404 -->
+                    <div class="footer-col">
+                        <h4>Legal</h4>
+                        <ul class="footer-links">
+                            <li><a href="#" class="footer-link fake-nav"><i class="fas fa-chevron-right" aria-hidden="true"></i> Privacy Policy</a></li>
+                            <li><a href="#" class="footer-link fake-nav"><i class="fas fa-chevron-right" aria-hidden="true"></i> Terms of Use</a></li>
+                            <li><a href="#" class="footer-link fake-nav"><i class="fas fa-chevron-right" aria-hidden="true"></i> Security</a></li>
+                            <li><a href="#" class="footer-link fake-nav"><i class="fas fa-chevron-right" aria-hidden="true"></i> Grievance Redressal</a></li>
+                            <li><a href="#" class="footer-link fake-nav"><i class="fas fa-chevron-right" aria-hidden="true"></i> Sitemap</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Connect With Us - ALL SHOW 404 -->
+                    <div class="footer-col">
+                        <h4>Connect With Us</h4>
+                        <div class="social-icons">
+                            <a href="#" class="social-icon fake-nav" aria-label="WhatsApp">
+                                <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                            </a>
+                            <a href="#" class="social-icon fake-nav" aria-label="Telegram">
+                                <i class="fab fa-telegram-plane" aria-hidden="true"></i>
+                            </a>
+                            <a href="#" class="social-icon fake-nav" aria-label="Signal">
+                                <i class="fas fa-bell" aria-hidden="true"></i>
+                            </a>
+                            <a href="#" class="social-icon fake-nav" aria-label="Discord">
+                                <i class="fab fa-discord" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                        <div class="newsletter">
+                            <p>Get updates on new features</p>
+                            <div class="newsletter-form">
+                                <input type="email" placeholder="Enter your email" aria-label="Email for newsletter">
+                                <!-- THIS BUTTON SHOWS 404 -->
+                                <button class="newsletter-btn fake-nav" aria-label="Subscribe">
+                                    <i class="fas fa-paper-plane" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                            <p class="newsletter-note">We'll never share your email</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Copyright - ALL LINKS SHOW 404 -->
+                <div class="footer-bottom">
+                    <p><i class="far fa-copyright" aria-hidden="true"></i> 2026 Stackly Financial Services Pvt. Ltd. All rights reserved. | CIN: U67190TN2020PTC123456</p>
+                    <div class="footer-bottom-links">
+                        <a href="#" class="footer-bottom-link fake-nav">Sitemap</a>
+                        <span aria-hidden="true">|</span>
+                        <a href="#" class="footer-bottom-link fake-nav">Accessibility</a>
+                        <span aria-hidden="true">|</span>
+                        <a href="#" class="footer-bottom-link fake-nav">Cookie Policy</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
